@@ -53,7 +53,32 @@ def main():
         record_count=("total_bill", "count")
     ))
 
-    # NumPy analysis is added on the numpy-analysis branch.
+    # 8. NumPy work: convert the cleaned total_bill column to an array.
+    bills = df["total_bill"].to_numpy()
+    mean_bill = np.mean(bills)
+    std_bill = np.std(bills)  # NumPy default ddof=0 (population standard deviation)
+    max_bill = np.max(bills)
+    max_position = np.argmax(bills)
+
+    print("\nNUMPY RESULTS FOR TOTAL BILL")
+    print("Mean:", round(mean_bill, 3))
+    print("Standard deviation:", round(std_bill, 3))
+    print("Maximum:", round(max_bill, 3))
+    print("Maximum position (argmax):", int(max_position))
+
+    # Label bills above the overall mean using np.where.
+    bill_labels = np.where(bills > mean_bill, "Above average", "At/below average")
+    print("Above-average bills:", int(np.sum(bill_labels == "Above average")))
+
+    # Normalize with broadcasting: subtract the mean and divide by std.
+    normalized_bills = (bills - bills.mean()) / bills.std()
+    df["total_bill_normalized"] = normalized_bills
+    print("First 5 normalized values:", np.round(normalized_bills[:5], 3))
+
+    # Pandas Series.std() uses ddof=1 by default (sample standard deviation),
+    # while np.std() uses ddof=0 by default (population standard deviation).
+    print("\nPANDAS SAMPLE STD:", round(df["total_bill"].std(), 3))
+    print("NUMPY POPULATION STD:", round(np.std(bills), 3))
     output_file = Path(__file__).parent / "data" / "tips_cleaned.csv"
     df.to_csv(output_file, index=False)
     print("\nSaved cleaned data to:", output_file.relative_to(Path(__file__).parent))
