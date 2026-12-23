@@ -36,7 +36,7 @@ dataset-analysis/
    ```
 
 ## Findings
-The dataset contains 244 restaurant transactions and includes bill amount, tip, customer group size, day, and dining time. The analysis calculates tip percentage for each transaction and compares average bill amounts between Lunch and Dinner. It also identifies the largest bill and counts transactions with bills above the dataset mean. The results describe patterns in this sample only; they do not prove that dining time or group size causes a higher bill or tip. One limitation is that the dataset represents a limited restaurant sample and may not reflect restaurants or customers in other locations. A few missing values were deliberately introduced to practice the required cleaning methods.
+The dataset contains 244 restaurant transactions and includes bill amount, tip, customer group size, day, and dining time. The average bill is about $20.87 for Dinner (176 records) and $17.17 for Lunch (68 records). The largest bill is $50.81, and 97 transactions have bills above the overall mean of about $19.84. The analysis also calculates tip percentage for each transaction and sorts the five highest percentages. The results describe patterns in this sample only; they do not prove that dining time or group size causes a higher bill or tip. One limitation is that the dataset represents a limited restaurant sample and may not reflect restaurants or customers in other locations. A few missing values were deliberately introduced to practice the required cleaning methods.
 
 ## Git workflow
 The repository history contains multiple small commits. The NumPy work was completed on the `numpy-analysis` branch and merged into `main`. Use `git log --oneline --graph --all` to inspect the history.
