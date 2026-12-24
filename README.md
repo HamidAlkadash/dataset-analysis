@@ -1,45 +1,42 @@
 # Restaurant Tips Dataset Analysis
 
 ## Project overview
-This project analyzes a real restaurant bills-and-tips dataset using **Pandas** and **NumPy**. It demonstrates data inspection, missing-value handling, row/column selection, filtering, a calculated column, sorting, grouping, NumPy statistics, threshold selection, and normalization.
+This project analyzes restaurant bills and tips using Python, Pandas, and NumPy. It demonstrates data inspection, missing-value handling, filtering, calculated columns, sorting, grouping, NumPy statistics, and normalization.
 
 ## Dataset
-- **Dataset:** Tips (restaurant bills and tips)
-- **Rows and columns:** 244 rows and 7 columns
+- **Dataset:** Seaborn Tips (restaurant bills and tips)
+- **Size:** 244 rows and 7 columns
 - **Source:** [Seaborn sample datasets – tips.csv](https://github.com/mwaskom/seaborn-data/blob/master/tips.csv)
-- **Raw CSV:** https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv
-
-The original dataset is a real sample dataset. To demonstrate the assignment's missing-value cleaning requirement, a few values were deliberately set to missing in `total_bill`, `tip`, and `smoker`. This is documented and reproducible in the dataset preparation; no other records were invented.
+- The CSV includes a small number of intentionally missing values in selected columns so the cleaning steps can be demonstrated.
 
 ## Project structure
 ```text
 dataset-analysis/
-├── data/
-│   ├── tips.csv
-│   └── tips_cleaned.csv       # created when analysis.py runs
+├── data/tips.csv
+├── results/summary.csv
 ├── analysis.py
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
+## Results
+The script groups the cleaned records by dining time and calculates the average and maximum total bill, plus the number of records in each group. It saves this grouped table to `results/summary.csv`. It also calculates a Z-score for every total bill using NumPy and stores the values in the `total_bill_z_score` column. Z-scores show how far each bill is from the dataset mean in standard-deviation units.
+
 ## How to run
 1. Install Python 3.9 or newer.
-2. (Recommended) Create and activate a virtual environment.
-3. Install dependencies:
+2. (Optional) Create and activate a virtual environment.
+3. Install the required libraries:
    ```bash
    pip install -r requirements.txt
    ```
-4. Run the analysis from the project folder:
+4. Run the analysis:
    ```bash
    python analysis.py
    ```
 
-## Findings
-The dataset contains 244 restaurant transactions and includes bill amount, tip, customer group size, day, and dining time. The average bill is about $20.87 for Dinner (176 records) and $17.17 for Lunch (68 records). The largest bill is $50.81, and 97 transactions have bills above the overall mean of about $19.84. The analysis also calculates tip percentage for each transaction and sorts the five highest percentages. The results describe patterns in this sample only; they do not prove that dining time or group size causes a higher bill or tip. One limitation is that the dataset represents a limited restaurant sample and may not reflect restaurants or customers in other locations. A few missing values were deliberately introduced to practice the required cleaning methods.
+## Limitations
+This dataset is a small sample from a limited restaurant context, so its patterns may not represent all restaurants or customers. The analysis describes associations in the sample and does not establish cause and effect.
 
 ## Git workflow
-The repository history contains multiple small commits. The NumPy work was completed on the `numpy-analysis` branch and merged into `main`. Use `git log --oneline --graph --all` to inspect the history.
-
-## Reproducibility
-The CSV included in `data/` is ready to use; running the script recreates `data/tips_cleaned.csv`.
+The project uses separate branches and commits to record changes. Use `git log --oneline --graph --all` to inspect the repository history.
