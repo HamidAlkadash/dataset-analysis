@@ -3,6 +3,6 @@ __pycache__/
 .venv/
 .env
 .DS_Store
-# Generated analysis outputs
 data/tips_cleaned.csv
 analysis_output.txt
+notes.txt
